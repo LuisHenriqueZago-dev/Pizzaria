@@ -11,3 +11,12 @@ export const createUserSchema = z.object({
             .min(6, {message: "Seu password precisa ter no minimo 6 digitos" })
     })
 })
+
+export const authUserSchema = z.object({
+    body: z.object({
+        email: z.email({message: 'Precisa ser um email valido!'}),
+        password: z.string({message: 'É obrigatorio preencher este campo'})
+        .min(1, {message: "É obrigatorio preencher este campo" })
+
+    })
+})
